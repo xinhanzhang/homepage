@@ -26,11 +26,17 @@ background: >-
   I hold a PhD in economics from the National University of Singapore. At Tsinghua
   University, I earned a BS in mathematics and physics and a BA in economics.
 
+# A name without an entry here is displayed as plain text.
+coauthor_links:
+  "Yi-Chun Chen": "https://yichun.articulation.website/"
+  "Liaoliang Zhang": "https://liaoliangzhang.github.io/"
+  "Soo Hong Chew": "https://scholar.google.com/citations?user=-uCAbWkAAAAJ&hl=en"
+
 # Give each paper a unique id. Omit url and format for a title without a link.
 papers:
   - id: pairwise-consistency
     title: "Consistency and Pairwise Consistency"
-    coauthors: "Yi-Chun Chen"
+    coauthors: ["Yi-Chun Chen"]
     abstract: >-
       We study the finite Harsanyi model where each agent’s type is associated with a
       posterior belief over some fundamental uncertainty and type profiles of other
@@ -45,7 +51,7 @@ papers:
 
   - id: bang-bang
     title: "Bang-Bang Correlation Sensitivity: A Local-to-Global Dichotomy for Correlation Preference"
-    coauthors: "Yi-Chun Chen and Soo Hong Chew"
+    coauthors: ["Yi-Chun Chen", "Soo Hong Chew"]
     url: "https://arxiv.org/pdf/2611.05188"
     format: "PDF"
     abstract: >-
@@ -68,7 +74,7 @@ papers:
 
   - id: cps
     title: "Correlation Probabilistic Sophistication"
-    coauthors: "Yi-Chun Chen and Soo Hong Chew"
+    coauthors: ["Yi-Chun Chen", "Soo Hong Chew"]
     url: "https://arxiv.org/pdf/2611.05110"
     format: "PDF"
     abstract: >-
@@ -88,7 +94,7 @@ papers:
 
   - id: belief-statistics
     title: "How to Ask for Belief Statistics without Distortion?"
-    coauthors: "Yi-Chun Chen and Ruoyu Wang"
+    coauthors: ["Yi-Chun Chen", "Ruoyu Wang"]
     url: "https://arxiv.org/pdf/2602.10474"
     format: "PDF"
     abstract: >-
@@ -109,7 +115,7 @@ papers:
 
   - id: age-discrimination
     title: "Age Discrimination in Hiring: Evidence from Online Job Ads"
-    coauthors: "Qinyue Luo and Liaoliang Zhang"
+    coauthors: ["Qinyue Luo", "Liaoliang Zhang"]
     url: "https://www.rfberlin.com/wp-content/uploads/2025/04/25011_updated.pdf"
     format: "PDF"
     abstract: >-
@@ -192,8 +198,8 @@ teaching:
     address span { overflow-wrap: anywhere; }
     .intro { font-size: 1.07rem; line-height: 1.58; }
     .intro p + p { margin-top: .8rem; }
-    .intro a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .19em; text-decoration-color: #70a6a2; }
-    .intro a:hover { text-decoration-color: currentColor; }
+    .intro a, .byline a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .19em; text-decoration-color: #70a6a2; }
+    .intro a:hover, .byline a:hover { text-decoration-color: currentColor; }
     .section-head { margin-top: 2.05rem; padding-bottom: .68rem; border-bottom: 1px solid #bacbce; flex-wrap: wrap; }
     button, summary { font-family: inherit; font-size: .94rem; font-weight: 500; line-height: 1.4; }
     button { padding: .42rem 0; background: none; border: 0; }
@@ -208,6 +214,7 @@ teaching:
     h3 a:hover span, h3 a:focus-visible span { text-decoration-thickness: 2px; }
     h3 small { font: 500 .78rem/1 sans-serif; display: inline; vertical-align: .12em; letter-spacing: .03em; color: var(--muted); margin-left: .22rem; }
     .byline { margin-top: .27rem; font-size: .97rem; color: var(--muted); line-height: 1.45; }
+    .byline a { white-space: nowrap; }
     summary { list-style: none; position: absolute; top: .56rem; right: 0; display: flex; align-items: center; gap: .55rem; min-height: 2.65rem; padding-left: .6rem; }
     summary::-webkit-details-marker { display: none; }
     summary::before, summary::after { content: ""; width: .82rem; height: 1.5px; background: currentColor; }
@@ -340,7 +347,17 @@ teaching:
                 {{ display_title }}
               {% endif %}
             </h3>
-            {% if paper.coauthors %}<p class="byline">with {{ paper.coauthors | escape }}</p>{% endif %}
+            {% if paper.coauthors and paper.coauthors != empty %}
+            <p class="byline">with
+              {% for name in paper.coauthors %}
+                {%- unless forloop.first -%}
+                  {%- if forloop.last %} and {% else %}, {% endif -%}
+                {%- endunless -%}
+                {%- assign profile = page.coauthor_links[name] -%}
+                {% if profile %}<a href="{{ profile | escape }}">{{ name | escape }}</a>{% else %}{{ name | escape }}{% endif %}
+              {%- endfor %}
+            </p>
+            {% endif %}
           </div>
           {% if paper.abstract %}
           <details>
