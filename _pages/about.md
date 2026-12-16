@@ -26,13 +26,11 @@ background: >-
   I hold a PhD in economics from the National University of Singapore. At Tsinghua
   University, I earned a BS in mathematics and physics and a BA in economics.
 
-# Duplicate one entry to add a paper. Use a unique id for its permanent link.
+# Give each paper a unique id. Omit url and format for a title without a link.
 papers:
   - id: pairwise-consistency
     title: "Consistency and Pairwise Consistency"
     coauthors: "Yi-Chun Chen"
-    url: "files/Consistency_and_Pairwise_Consistency%20Oct%2024.pdf"
-    format: "PDF"
     abstract: >-
       We study the finite Harsanyi model where each agent’s type is associated with a
       posterior belief over some fundamental uncertainty and type profiles of other
@@ -206,7 +204,8 @@ teaching:
     h3 br { display: none; }
     @media (min-width: 64rem) { h3 br { display: inline; } }
     h3 a:hover { text-decoration: none; }
-    h3 a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+    h3 a span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+    h3 a:hover span, h3 a:focus-visible span { text-decoration-thickness: 2px; }
     h3 small { font: 500 .78rem/1 sans-serif; display: inline; vertical-align: .12em; letter-spacing: .03em; color: var(--muted); margin-left: .22rem; }
     .byline { margin-top: .27rem; font-size: .97rem; color: var(--muted); line-height: 1.45; }
     summary { list-style: none; position: absolute; top: .56rem; right: 0; display: flex; align-items: center; gap: .55rem; min-height: 2.65rem; padding-left: .6rem; }
@@ -297,7 +296,7 @@ teaching:
   <div class="columns">
     <aside aria-label="Profile">
       <img class="portrait" src="images/{{ site.author.avatar | replace: ' ', '%20' }}"
-           alt="{{ page.title | escape }}" width="800" height="1028" fetchpriority="high">
+           alt="{{ page.title | escape }}" width="1843" height="2048" fetchpriority="high">
       <div class="identity">
         <p class="position">{{ page.position | escape }}</p>
         <p class="location">{{ page.location | escape }}</p>
@@ -335,7 +334,11 @@ teaching:
               {% if paper.title.size > 70 %}
                 {% assign display_title = display_title | replace_first: ': ', ': <br>' %}
               {% endif %}
-              <a href="{{ paper.url | escape }}"><span>{{ display_title }}</span>&nbsp;<small>{{ paper.format | escape }}</small></a>
+              {% if paper.url and paper.url != empty %}
+                <a href="{{ paper.url | escape }}"><span>{{ display_title }}</span>{% if paper.format %}&nbsp;<small>{{ paper.format | escape }}</small>{% endif %}</a>
+              {% else %}
+                {{ display_title }}
+              {% endif %}
             </h3>
             {% if paper.coauthors %}<p class="byline">with {{ paper.coauthors | escape }}</p>{% endif %}
           </div>

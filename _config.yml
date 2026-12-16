@@ -82,7 +82,7 @@ analytics:
 # Site Author
 author:
   name             : "Xinhan Zhang"
-  avatar           : "Zhang Xinhan 800 1028.png"
+  avatar           : "xinhan-zhang.webp"
   bio              : "Microeconomic Theory, Decision Theory"
   location         : "Milan, Italy"
   employer         :
@@ -192,6 +192,10 @@ collections:
 
 # Defaults
 defaults:
+  - scope:
+      path: "files/Consistency_and_Pairwise_Consistency Oct 24.pdf"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
